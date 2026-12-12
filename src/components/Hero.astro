@@ -1,0 +1,48 @@
+---
+// Full-bleed photo with warm overlay and grain. The hero photo is the one eager, high-priority image.
+import { Image } from 'astro:assets';
+import { hero } from '../data/site';
+import { photo } from '../lib/photos';
+
+const p = photo('hero-cafe.jpg');
+const [lineOne, lineTwo] = hero.title;
+const [beforeEmphasis, afterEmphasis] = lineTwo.split(hero.emphasis);
+---
+<section aria-labelledby="hero-title" class="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden bg-espresso text-milk">
+  <Image
+    src={p.src}
+    alt={p.alt}
+    loading="eager"
+    fetchpriority="high"
+    sizes="100vw"
+    class="absolute inset-0 -z-30 h-full w-full object-cover"
+  />
+  <div aria-hidden="true" class="absolute inset-0 -z-20 bg-gradient-to-t from-espresso/90 via-espresso/55 to-espresso/25"></div>
+  <div aria-hidden="true" class="grain absolute inset-0 -z-10"></div>
+
+  <div class="mx-auto w-full max-w-6xl px-6 pb-24 pt-44 md:pb-28">
+    <p class="rise inline-flex rounded-full border border-caramel/50 bg-espresso/40 px-4 py-1.5 text-sm text-milk backdrop-blur-sm" style="--d: 0s">
+      {hero.concept}
+    </p>
+    <p class="rise mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-caramel" style="--d: 0.1s">
+      000 • {hero.eyebrow}
+    </p>
+    <h1 id="hero-title" class="mt-5 text-[44px] sm:text-[72px] lg:text-[112px]">
+      <span class="rise block" style="--d: 0.2s">{lineOne}</span>
+      <span class="rise block" style="--d: 0.4s">
+        {beforeEmphasis}<em class="italic text-caramel">{hero.emphasis}</em>{afterEmphasis}
+      </span>
+    </h1>
+    <div class="rise mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between" style="--d: 0.6s">
+      <p class="max-w-md text-lg text-milk/90">{hero.body}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={hero.primaryCta.href} class="rounded-full bg-caramel px-6 py-3.5 font-semibold text-espresso transition-transform hover:-translate-y-px">{hero.primaryCta.label}</a>
+        <a href={hero.secondaryCta.href} class="rounded-full border border-milk/60 px-6 py-3.5 font-semibold text-milk transition-colors hover:bg-milk/10">{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#story" class="scroll-cue absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 text-sm text-milk/90">
+    {hero.scrollCue} <span aria-hidden="true" class="scroll-cue-arrow">↓</span>
+  </a>
+</section>

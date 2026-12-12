@@ -1,0 +1,51 @@
+---
+// Floating oat-glass pill. Links are plain anchors, so they work without JS.
+// The mobile menu and live badge are JS extras (see src/scripts/nav.ts).
+import { brand, contact, hero, hours, nav } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+<header class="pointer-events-none fixed inset-x-0 top-4 z-40 px-4">
+  <div class="pointer-events-auto mx-auto flex max-w-5xl items-center gap-3 rounded-full border border-latte bg-milk/85 py-2 pl-2 pr-2 glass-shadow backdrop-blur-md md:gap-6 md:pr-3">
+    <a href={base} aria-label={`${brand.name}, home`} class="grid size-11 shrink-0 place-items-center rounded-full bg-espresso font-display text-lg text-milk">
+      {brand.monogram}
+    </a>
+
+    <nav aria-label="Primary" class="nav-links hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto md:flex">
+      {nav.map((item) => (
+        <a href={item.href} class="shrink-0 rounded-full px-3 py-2 text-sm text-roast transition-colors hover:bg-latte hover:text-espresso">{item.label}</a>
+      ))}
+    </nav>
+
+    <span class="ml-auto flex min-w-0 items-center gap-2 rounded-full bg-latte px-3 py-1.5 text-sm text-espresso md:ml-0">
+      <span data-open-dot data-open="false" aria-hidden="true" class="size-2 shrink-0 rounded-full bg-roast data-[open=true]:bg-sage"></span>
+      <span data-open-status class="truncate">{hours.label}</span>
+    </span>
+
+    <a href={hero.secondaryCta.href} class="hidden shrink-0 rounded-full bg-espresso px-5 py-2.5 text-sm font-semibold text-milk transition-transform hover:-translate-y-px md:inline-flex">{hero.secondaryCta.label}</a>
+
+    <button type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" class="menu-toggle grid size-11 shrink-0 place-items-center rounded-full border border-latte bg-oat text-espresso md:hidden">
+      <span class="sr-only">Menu</span>
+      <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h10" /></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Outside the header: backdrop-filter would otherwise trap this fixed overlay inside the pill. -->
+<div id="site-menu" data-menu-panel role="dialog" aria-modal="true" aria-label="Site menu" hidden class="fixed inset-0 z-50 flex flex-col bg-oat p-6 md:hidden">
+  <div class="flex items-center justify-between">
+    <span class="font-display text-2xl text-espresso">{brand.name}</span>
+    <button type="button" data-menu-close class="rounded-full border border-latte bg-milk px-4 py-2 text-sm text-espresso">Close</button>
+  </div>
+  <nav aria-label="Site menu links" class="mt-12 flex flex-col gap-2">
+    {nav.map((item) => (
+      <a href={item.href} class="rounded-input py-3 font-display text-[28px] text-espresso hover:text-caramel-dark">{item.label}</a>
+    ))}
+  </nav>
+  <a href={hero.secondaryCta.href} class="mt-auto rounded-full bg-espresso px-6 py-4 text-center font-semibold text-milk">{hero.secondaryCta.label}</a>
+  <p class="mt-4 text-center text-sm text-roast">{hours.label} · {contact.phone}</p>
+</div>
+
+<script>
+  import '../scripts/nav.ts';
+</script>

@@ -8,16 +8,31 @@ export const brand = {
   seoTitle: 'The Velvet Brew | Specialty coffee & all-day kitchen in Jubilee Hills',
   seoDescription: 'Thoughtfully sourced Indian coffee, fresh bakes and an all-day brunch menu in a space made for slowing down. A concept café website by Smanv Info Tech.',
   conceptNote: 'Concept website by Smanv Info Tech. Café, menu, prices and reviews are illustrative.',
-  agency: { name: 'Smanv Info Tech Private Limited', url: 'https://smanvit.com' },
+  agency: { name: 'Smanv Info Tech Private Limited', url: 'https://smanvit.com' }, // PLACEHOLDER: confirm URL before client demos
 };
 
 export const contact = {
-  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
-  phone: '+91 90000 00000',
-  email: 'hello@thevelvetbrew.example',
-  address: ['12, Example Avenue', 'Jubilee Hills, Hyderabad', 'Telangana, India'],
+  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000', // PLACEHOLDER: digits only, country code first
+  phone: '+91 90000 00000', // PLACEHOLDER
+  email: 'hello@thevelvetbrew.example', // PLACEHOLDER
+  address: ['12, Example Avenue', 'Jubilee Hills, Hyderabad', 'Telangana, India'], // PLACEHOLDER
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jubilee+Hills+Hyderabad',
-  instagram: '#',
+  instagram: '#', // PLACEHOLDER
+  // Optional. Empty = no POST; reservations go to WhatsApp only.
+  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+};
+
+// Section eyebrows. The number before each is the section's index, rendered by the component.
+export const eyebrows = {
+  story: 'A place to pause',
+  menu: 'The menu',
+  beans: 'Our beans',
+  space: 'The space',
+  workshops: 'Workshops',
+  reviews: 'Kind words',
+  reserve: 'Save a table',
+  visit: 'Visit us',
+  faq: 'Good to know',
 };
 
 export const hours = {
@@ -39,9 +54,12 @@ export const nav = [
 export const hero = {
   eyebrow: 'Good coffee. Good company.',
   title: ['Make room', 'for slow moments.'],
+  emphasis: 'slow', // word in title[1] set in italics
   body: 'Thoughtfully sourced coffee, beautiful plates and a space that feels like taking a deep breath.',
   primaryCta: { label: 'Explore the menu', href: '#menu' },
   secondaryCta: { label: 'Save a table', href: '#reserve' },
+  scrollCue: 'Scroll to slow down',
+  concept: 'Concept site · illustrative',
 };
 
 export const statement =
@@ -101,7 +119,10 @@ export const beans = {
 };
 
 // Brew-ratio calculator: water = coffee × ratio
-export const brewCalc = { defaultGrams: 20, ratios: [15, 16, 17], defaultRatio: 16, minGrams: 10, maxGrams: 60 };
+export const brewCalc = {
+  defaultGrams: 20, ratios: [15, 16, 17], defaultRatio: 16, minGrams: 10, maxGrams: 60,
+  brewTime: { 15: '2:45', 16: '3:00', 17: '3:15' } as Record<number, string>, // PLACEHOLDER: illustrative pour-over times, minutes:seconds
+};
 
 export const space = {
   title: ['Your seat', 'is waiting.'],

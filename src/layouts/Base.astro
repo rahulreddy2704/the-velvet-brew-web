@@ -7,7 +7,7 @@ const { title = brand.seoTitle, description = brand.seoDescription } = Astro.pro
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,8 +21,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <!-- TODO (Polish phase): og:image, JSON-LD CafeOrCoffeeShop (with Menu and openingHoursSpecification) -->
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
   </head>
   <body class="bg-oat text-espresso">
+    <a href="#main" class="skip-link">Skip to content</a>
     <slot />
     <script>import '../scripts/motion.ts';</script>
   </body>
