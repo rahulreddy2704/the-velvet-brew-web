@@ -168,3 +168,27 @@ export const reserveCopy = {
 };
 
 export const workshopCopy = { note: 'Workshop dates, prices and seats are illustrative.' };
+
+export const visitCopy = {
+  title: ['Find us', 'on the quiet side.'],
+  addressLabel: 'Address',
+  hoursLabel: 'Hours',
+  kitchenLabel: 'Kitchen',
+  hoursRows: [
+    { day: 'Every day', time: '8 AM – 10 PM' }, // PLACEHOLDER: illustrative opening hours
+    { day: 'Brunch', time: 'Until 4 PM' }, // PLACEHOLDER
+  ],
+  contactLabel: 'Get in touch',
+  directions: 'Get directions',
+  instagramLabel: 'Instagram', // PLACEHOLDER: the handle is not real until contact.instagram is set
+  note: 'Address, phone, email and hours are illustrative.',
+};
+
+export const footerCopy = {
+  wordmark: 'The Velvet Brew',
+  backToTop: 'Back to top',
+  credit: 'Website by Smanv Info Tech',
+  photos: 'Photos: Unsplash (Unsplash Licence).', // PLACEHOLDER: per-photo photographer credits not yet verified (PLACEHOLDERS.md)
+};
+
+export const faqCopy = { title: ['Questions,', 'answered simply.'] };
