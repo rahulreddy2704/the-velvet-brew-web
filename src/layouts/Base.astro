@@ -1,10 +1,59 @@
 ---
 import '../styles/global.css';
-import { brand } from '../data/site';
+import { brand, contact, hours, menu, menuNote } from '../data/site';
 
 interface Props { title?: string; description?: string; }
 const { title = brand.seoTitle, description = brand.seoDescription } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Every URL here is absolute, built from `site` (PUBLIC_SITE_URL or the placeholder fallback).
+const site = Astro.site ?? new URL('https://the-velvet-brew-web.vercel.app');
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL('/og-image.png', site);
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const isWebUrl = contact.instagram.startsWith('https://');
+// Structured data describes the concept café. Illustrative content is labelled in the description.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: brand.name,
+  description,
+  url: site.href,
+  image: ogImage.href,
+  telephone: contact.phone,
+  email: contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contact.address[0],
+    addressLocality: 'Hyderabad',
+    addressRegion: 'Telangana',
+    addressCountry: 'IN',
+  },
+  servesCuisine: ['Coffee', 'Brunch', 'Bakery'],
+  priceRange: '₹₹',
+  ...(isWebUrl ? { sameAs: [contact.instagram] } : {}),
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: days,
+    opens: hours.open,
+    closes: hours.close,
+  }],
+  hasMenu: {
+    '@type': 'Menu',
+    name: `${brand.name} menu`,
+    url: new URL('#menu', canonical).href,
+    description: menuNote,
+    hasMenuSection: menu.map((section) => ({
+      '@type': 'MenuSection',
+      name: section.title,
+      hasMenuItem: section.items.map((item) => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        description: item.description,
+        offers: { '@type': 'Offer', price: String(item.price), priceCurrency: 'INR' },
+      })),
+    })),
+  },
+};
 ---
 <!doctype html>
 <html lang="en-IN" class="no-js">
@@ -13,14 +62,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f4eee5" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <!-- TODO (Polish phase): og:image, JSON-LD CafeOrCoffeeShop (with Menu and openingHoursSpecification) -->
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Velvet Brew, concept café website: an illustrative logo card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
   </head>
   <body class="bg-oat text-espresso">

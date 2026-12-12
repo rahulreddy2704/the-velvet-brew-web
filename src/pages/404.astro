@@ -1,0 +1,26 @@
+---
+// Styled 404 in the café's own tokens. Links back to the main sections.
+import Base from '../layouts/Base.astro';
+import { brand, nav } from '../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`Page not found | ${brand.name}`} description="This page is not on the menu. Head back to The Velvet Brew.">
+  <main id="main" class="on-dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-espresso text-milk">
+    <div aria-hidden="true" class="grain absolute inset-0 -z-10"></div>
+    <div class="mx-auto w-full max-w-4xl px-6 py-24 text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-caramel">404 • Page not found</p>
+      <h1 class="mt-6 text-[44px] sm:text-[72px] lg:text-[112px]">
+        This page went <em class="italic text-caramel">cold.</em>
+      </h1>
+      <p class="mx-auto mt-8 max-w-md text-lg text-milk/90">
+        The link may be old, or the page may have moved. The coffee is still hot, so start again from the top.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={base} class="rounded-full bg-caramel px-6 py-3.5 font-semibold text-espresso transition-transform hover:-translate-y-px">Back to the café</a>
+        {nav.slice(0, 2).map((item) => (
+          <a href={`${base}${item.href}`} class="rounded-full border border-milk/60 px-6 py-3.5 font-semibold text-milk transition-colors hover:bg-milk/10">{item.label}</a>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>
