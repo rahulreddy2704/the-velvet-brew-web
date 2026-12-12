@@ -34,6 +34,19 @@ Then open Claude Code and paste **Prompt 1** from `PROMPT.md`.
 | `src/styles/global.css` | Design tokens |
 | `reference/original-draft/` | The ChatGPT version, for reference only |
 
+### Running tests and choosing the port
+
+`npm run build && npm test` builds the site, starts `astro preview` and runs Playwright against it.
+
+- **Default port 4327.** If it is busy, the run picks the next free port (4328, 4329, …) and prints a line saying which one it used.
+- **`PW_PORT=<port>` (1024–65535) pins the port.** If that port is busy the run stops with an error. It never attaches to a server it did not start.
+- The chosen port is resolved once, so the preview server, the test URL and all workers agree.
+
+```bash
+PW_PORT=4400 npm test    # bash
+$env:PW_PORT=4400; npm test   # PowerShell
+```
+
 ## 3. Push to GitHub (your personal account)
 
 ```powershell

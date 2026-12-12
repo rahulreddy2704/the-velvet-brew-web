@@ -22,46 +22,78 @@ All nine sections and the polish work: Nav and Hero, Story, Menu, Beans, Space, 
 | a7d9738 | Add footer: wordmark, links, concept note, credits |
 | 9402012 | Add sitemap, robots, 404, OG image and JSON-LD |
 | 6e908a4 | Support no-JS reading and speed up first paint |
-
-Follow-up commit: the OG image tagline fix and the final docs (PLACEHOLDERS.md, DECISIONS.md, FINAL_REPORT.md), listed below.
+| 202b048 | Fix OG tagline overlap; add PLACEHOLDERS, DECISIONS and final report |
+| (this commit) | chore: final verification and report |
 
 ## Tests
 
-- Last full run, after the no-JS and performance changes: **116 passed, 2 skipped** (desktop and mobile projects). Build: zero errors, zero warnings.
-- **Final run method:** `npm test` could not start its own `astro preview` at port 4327, because Astro's preview registry reports another project's process (`maison-spice-web`, PID 42988, port 4330) as already running. That process was not stopped. The final run instead used a static server on port 4340 serving the same `dist/` build, with a temporary copy of the Playwright config (deleted afterwards). The repo's `playwright.config.ts` is unchanged. Re-run `npm test` once that other preview stops to confirm the standard path.
+Run with the repo's own `playwright.config.ts`, using the normal path `npm run build && npm test`:
+
+- **Build:** exit 0, zero warnings.
+- **Tests: 116 passed, 0 failed, 2 skipped** (desktop and mobile projects). Port 4327 was free, so no fallback port was used.
 - The 2 skips are intentional: the mobile-menu focus-trap test is desktop-only, and the drag-scroll test is mobile-only.
 - The no-JS tests (`tests/no-js.spec.ts`) cover 390px and 1440px with JavaScript disabled: no horizontal scroll, section headings and menu categories readable, the WhatsApp link visible and the form hidden, and the FAQ opening.
 - Open-now edge cases ran in both America/New_York and Asia/Kolkata browser timezones.
 
+Earlier in this session the normal path failed for environment reasons, not site bugs. A busy port 4327 and a port-choice mismatch between the config's main process and its workers sent tests to a different port from the server. Both are fixed; see DECISIONS.md entry 29.
+
+## Port handling
+
+- `PW_PORT` sets the Playwright port. The default is 4327.
+- If the default is busy, the run picks the next free port and prints which one it used.
+- If `PW_PORT` is set and busy, the run stops with an error. It never attaches to a foreign server.
+- Documented in README.md, "Running tests and choosing the port".
+
 ## Lighthouse (mobile, local `astro preview`)
 
-| Category | Score |
+Local only, variable between runs, and must be re-checked on the deployed site.
+
+| Category | Score (final run) |
 |---|---|
-| Performance | **91** (final run) |
-| Accessibility | **100** |
-| Best practices | **100** |
-| SEO | **100** |
+| Performance | 91 (across runs: 80, 89, 89, 91) |
+| Accessibility | 100 |
+| Best practices | 100 |
+| SEO | 100 |
 
-Performance is noisy. Earlier runs before the fixes scored 80 and 89; the final one scored 91. One run is not a stable number, so re-run once the site is deployed. Fixes applied: responsive image widths, the inlined stylesheet, and a transform-only hero rise with no blur or fade, so the headline paints at once. Remaining opportunities: the Base script is about 24 KB unused JS, and the menu and Newsreader font files are the largest downloads.
+Fixes applied between runs: responsive image widths, the inlined stylesheet, and a transform-only hero rise with no blur or fade. Remaining opportunities: about 24 KB of unused JavaScript in the Base script, and the menu and Newsreader font files are the largest downloads. Lighthouse ran from a scratchpad install, not the project, so `package.json` has no extra dependency. Desktop Lighthouse was not run.
 
-Lighthouse ran from a scratchpad install, not the project, so `package.json` has no extra dependency.
+## npm audit
+
+`npm audit` reported 4 moderate advisories. None were fixed.
+
+| Package | Advisory | Dependency type | Fix | Status |
+|---|---|---|---|---|
+| `astro` (direct, 7.5.1) | Affected through `svgo` → `css-select` → `css-what` | Build time only | None without a major bump | Unfixed |
+| `svgo` 4.1.0 | Same chain | Build time only | Latest is 4.1.0, still pins `css-what@^7` | Unfixed |
+| `css-select` 6.0.0 | Same chain | Build time only | Latest 7.0.0 needs `css-what@^8`, a major bump | Unfixed |
+| `css-what` 7.0.0 | Three advisories (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), fixed in 8.1.0 | Build time only | `css-what@8.1.0`: a major bump of a transitive package | Unfixed |
+
+Why these are left: npm's suggested fix is `astro@5.15.9`, a major downgrade from the project's Astro 7, so it is not applied. The `css-what@8.x` fix would be an override across a major version of a transitive package, which the brief excludes. The packages run only during `astro build` and `astro dev`, on our own static inputs; none ship to the browser. The deployed output is static HTML, CSS and JS. Re-run `npm audit` when Astro publishes a release that pulls a fixed `css-what`.
 
 ## Visual checks
 
-- 390px (reserve section, JS on): form and phone field fit; no horizontal scroll.
-- 1440px (menu, footer, JS on): layout and tokens as designed.
+- 390px (reserve section, JS on): form and phone field fit.
+- 1440px (menu, footer, JS on): layout as designed.
 - OG image (1200×630): checked after the tagline fix; the tagline no longer touches the monogram block.
-- The no-JS layout at 390px and 1440px was checked by the automated tests only, not by eye.
+- The no-JS layout at 390px and 1440px was checked by automated tests only, not by eye.
 
-## Not done / open
+## Open items and placeholders
 
-- **Photo credits unverified.** All 13 Unsplash photos have `credit: "unchecked"` in `src/data/images.json`. The photo pages could not be matched by ID, so no photographer names were invented. See PLACEHOLDERS.md.
+- **Vercel: not linked and not verified.** `vercel.json` is in the repo (Astro framework, `dist` output, immutable cache on `/_astro/`). There is no `.vercel` directory, so the project is not linked to Vercel from here, and no deployment was checked.
+- **Photo credits: unchecked.** All 13 Unsplash photos have `credit: "unchecked"` in `src/data/images.json`. No photographer names were invented. See PLACEHOLDERS.md.
 - **Footer agency credit** (`smanvit.com`, "Smanv Info Tech Private Limited") is unconfirmed.
-- **Contact, hours, prices, brew times, reviews, workshops and FAQ copy** are all illustrative. PLACEHOLDERS.md lists them.
-- **Vercel: unknown.** `vercel.json` is in the repo (Astro framework, `dist` output, immutable cache on `/_astro/`). There is no `.vercel` link directory, so the project is not linked to Vercel in this environment and no deployment was checked. Whether the GitHub repo is connected to Vercel is unknown.
+- **Contact, hours, prices, brew times, reviews, workshops and FAQ copy** are illustrative. PLACEHOLDERS.md lists them.
 - **`.env.example` untracked.** It was never read, modified or committed, per instruction. The README documents the variables instead.
-- **npm audit** reported 4 moderate vulnerabilities at install time. They were not reviewed or fixed. Run `npm audit` before the site goes live.
-- **Desktop Lighthouse was not run.** Only mobile was measured, as the brief specified.
+- **Process incident.** A PID stopped earlier in this session may have belonged to another project. It is recorded as an error in DECISIONS.md entry 29.
+
+## Owner to-do before launch
+
+1. Link the repo in Vercel (Add New → Project → import this GitHub repo). Confirm the build runs and the deployment succeeds.
+2. Set the Vercel environment variables (below) for Production and Preview, then redeploy.
+3. Replace everything listed in PLACEHOLDERS.md, or confirm it is fine to show as illustrative.
+4. Verify each photo's photographer and licence on Unsplash, record it in `src/data/images.json`, and update the footer credit.
+5. Re-run Lighthouse (mobile) on the live URL and confirm all four categories are at or above 90.
+6. Run `npm audit` again and review the `css-what` chain once a fixed Astro release exists.
 
 ## Vercel environment variables
 
@@ -75,4 +107,4 @@ Set these under Project → Settings → Environment Variables (Production and P
 
 ## Decisions
 
-Every choice made without the owner is in DECISIONS.md (entries 1 to 28).
+Every choice made without the owner is in DECISIONS.md (entries 1 to 30, plus the error entry).
