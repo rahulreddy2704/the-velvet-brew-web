@@ -18,7 +18,7 @@ const p = photo('feature-interior.jpg');
 
   <figure class="mt-16 overflow-hidden rounded-panel bg-latte">
     <div data-parallax class="relative h-[60vh] min-h-[360px] overflow-hidden md:h-[70vh]">
-      <Image
+      <Image widths={[480, 800, 1200]}
         src={p.src}
         alt={p.alt}
         loading="lazy"

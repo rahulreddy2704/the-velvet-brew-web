@@ -9,7 +9,7 @@ const [lineOne, lineTwo] = hero.title;
 const [beforeEmphasis, afterEmphasis] = lineTwo.split(hero.emphasis);
 ---
 <section aria-labelledby="hero-title" class="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden bg-espresso text-milk">
-  <Image
+  <Image widths={[480, 800, 1200]}
     src={p.src}
     alt={p.alt}
     loading="eager"

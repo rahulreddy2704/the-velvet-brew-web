@@ -37,7 +37,7 @@ const tags = Object.keys(dietary) as Tag[];
       {menu.map((section, i) => {
         const p = photo(section.image);
         return (
-          <Image
+          <Image widths={[480, 800, 1200]}
             src={p.src}
             alt={p.alt}
             loading="lazy"
@@ -62,7 +62,8 @@ const tags = Object.keys(dietary) as Tag[];
       <p role="status" aria-live="polite" data-filter-status class="mt-4 text-sm text-roast"></p>
 
       {menu.map((section, i) => (
-        <div role="tabpanel" id={`panel-${section.key}`} aria-labelledby={`tab-${section.key}`} tabindex="0" hidden={i !== 0} data-panel={section.key} class="mt-6 focus-visible:rounded-card">
+        <div role="tabpanel" id={`panel-${section.key}`} aria-labelledby={`tab-${section.key}`} tabindex="0" data-panel={section.key} data-active={i === 0 ? '' : undefined} class="mt-6 focus-visible:rounded-card">
+          <h3 data-panel-title class="font-display text-[28px] text-espresso">{section.title}</h3>
           <ul role="list" class="divide-y divide-latte">
             {section.items.map((item) => (
               <li data-item data-tags={(item.tags ?? []).join(' ')} class="py-5">

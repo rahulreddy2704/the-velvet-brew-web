@@ -50,7 +50,17 @@ Vercel only auto-deploys commits from a **private** repo when the commit author 
 - **A. Public repo + client's Vercel (simplest):** Vercel → *Add New → Project* → *Import Git Repository* → paste the public repo URL → Framework *Astro* (auto-detected) → Deploy.
 - **B. Client's Vercel on Pro:** the client invites you to their team; then import the private repo.
 
-Environment variables (optional): `PUBLIC_SITE_URL`, `PUBLIC_WHATSAPP_NUMBER` (digits only, with country code), `PUBLIC_FORM_ENDPOINT` (Formspree/Web3Forms; empty = enquiries go to WhatsApp).
+### Environment variables
+
+Set these in Vercel: *Project → Settings → Environment Variables* (Production and Preview), then redeploy. None are secret; they are baked into the static build.
+
+| Variable | Required | What it does |
+|---|---|---|
+| `PUBLIC_SITE_URL` | Recommended | Your live origin, e.g. `https://the-velvet-brew-web.vercel.app`. Used for canonical, Open Graph, JSON-LD, robots.txt and the sitemap. If unset, the build falls back to `https://the-velvet-brew-web.vercel.app` (a placeholder; see PLACEHOLDERS.md). |
+| `PUBLIC_WHATSAPP_NUMBER` | Yes, for real enquiries | Digits only, with country code, e.g. `919876543210`. Every "WhatsApp" button and the reservation message use it. |
+| `PUBLIC_FORM_ENDPOINT` | Optional | A form backend URL (Formspree, Web3Forms or similar). **Unset: the reserve form never sends a request; it opens a prefilled WhatsApp message.** **Set: the form POSTs the request as JSON** (`name`, `phone`, `date`, `time`, `guests`, `seating`, `note`, `message`), and the WhatsApp link stays as a fallback. |
+
+Local development: copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
 
 Vercel's Hobby plan is for personal, non-commercial use; a client's commercial site should be on Pro.
 

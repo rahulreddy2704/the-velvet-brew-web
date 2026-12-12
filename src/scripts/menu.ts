@@ -14,7 +14,7 @@ if (root) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function activePanel(): HTMLElement | undefined {
-    return panels.find((p) => !p.hidden);
+    return panels.find((p) => p.hasAttribute('data-active'));
   }
 
   function selectedTags(): string[] {
@@ -55,7 +55,7 @@ if (root) {
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     }
-    for (const p of panels) p.hidden = p.dataset.panel !== key;
+    for (const p of panels) p.toggleAttribute('data-active', p.dataset.panel === key);
     for (const img of images) {
       const on = img.dataset.tabImage === key;
       img.classList.toggle('opacity-100', on);

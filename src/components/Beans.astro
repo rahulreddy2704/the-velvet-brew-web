@@ -27,7 +27,7 @@ const [titleA, titleB] = beans.title;
         </p>
         <p class="mt-6 max-w-lg text-lg text-milk/90">{beans.body}</p>
         <div class="mt-8 overflow-hidden rounded-panel">
-          <Image src={p.src} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="h-72 w-full object-cover md:h-96" />
+          <Image widths={[480, 800, 1200]} src={p.src} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="h-72 w-full object-cover md:h-96" />
         </div>
       </div>
 

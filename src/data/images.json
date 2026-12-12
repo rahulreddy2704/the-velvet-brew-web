@@ -1,19 +1,122 @@
 {
-  "_note": "Unsplash photos (free licence). 'source: draft' = from the original draft (known to work). 'source: added' = new pick, not yet checked; run `npm run images` and replace any that fail with a photo of the same subject.",
+  "_note": "Unsplash photos (Unsplash Licence: free to use, attribution not required). credit: photographer and photo URL, or \"unchecked\" when not verified (see PLACEHOLDERS.md). Verified credits are not yet recorded: the photo pages could not be matched by ID.",
   "images": [
-    { "file": "hero-cafe.jpg", "id": "1442512595331-e89e73853f31", "w": 2400, "source": "draft", "use": "Hero only", "alt": "Coffee being poured in a warm café" },
-    { "file": "feature-interior.jpg", "id": "1445116572660-236099ec97a0", "w": 2000, "source": "draft", "use": "Statement / story section", "alt": "Warm, welcoming specialty coffee shop interior" },
-    { "file": "menu-coffee.jpg", "id": "1510707577719-ae7c14805e3a", "w": 1200, "source": "draft", "use": "Menu tab: coffee", "alt": "Freshly brewed cappuccino" },
-    { "file": "menu-bakery.jpg", "id": "1555507036-ab1f4038808a", "w": 1200, "source": "draft", "use": "Menu tab: bakery", "alt": "Freshly baked croissants" },
-    { "file": "menu-brunch.jpg", "id": "1547592180-85f173990554", "w": 1200, "source": "draft", "use": "Menu tab: brunch", "alt": "Fresh seasonal brunch bowl" },
-    { "file": "space-seating.jpg", "id": "1554118811-1e0d58224f24", "w": 1400, "source": "draft", "use": "Space section (large)", "alt": "Sunlit café seating area" },
-    { "file": "space-barista.jpg", "id": "1495474472287-4d71bcdd2085", "w": 900, "source": "draft", "use": "Space section (small)", "alt": "Barista preparing coffee" },
-    { "file": "reserve-table.jpg", "id": "1493857671505-72967e2e2760", "w": 2000, "source": "draft", "use": "Reservation section background", "alt": "Café table with coffee cups" },
-
-    { "file": "beans.jpg", "id": "1447933601403-0c6688de566e", "w": 1600, "source": "added", "use": "Beans section", "alt": "Roasted coffee beans" },
-    { "file": "menu-matcha.jpg", "id": "1515823064-d6e0c04616a7", "w": 1200, "source": "added", "use": "Menu tab: not coffee", "alt": "Matcha latte in a ceramic cup" },
-    { "file": "workshop-latte-art.jpg", "id": "1534778101976-62847782c213", "w": 1200, "source": "added", "use": "Workshop: latte art", "alt": "Latte art being poured" },
-    { "file": "workshop-pour-over.jpg", "id": "1511920170033-f8396924c348", "w": 1200, "source": "added", "use": "Workshop: brewing at home", "alt": "Coffee brewing equipment" },
-    { "file": "workshop-cupping.jpg", "id": "1509042239860-f550ce710b93", "w": 1200, "source": "added", "use": "Workshop: cupping", "alt": "Cup of black coffee on a table" }
+    {
+      "file": "hero-cafe.jpg",
+      "id": "1442512595331-e89e73853f31",
+      "w": 2400,
+      "source": "draft",
+      "use": "Hero only",
+      "alt": "Coffee being poured in a warm café",
+      "credit": "unchecked"
+    },
+    {
+      "file": "feature-interior.jpg",
+      "id": "1445116572660-236099ec97a0",
+      "w": 2000,
+      "source": "draft",
+      "use": "Statement / story section",
+      "alt": "Warm, welcoming specialty coffee shop interior",
+      "credit": "unchecked"
+    },
+    {
+      "file": "menu-coffee.jpg",
+      "id": "1510707577719-ae7c14805e3a",
+      "w": 1200,
+      "source": "draft",
+      "use": "Menu tab: coffee",
+      "alt": "Freshly brewed cappuccino",
+      "credit": "unchecked"
+    },
+    {
+      "file": "menu-bakery.jpg",
+      "id": "1555507036-ab1f4038808a",
+      "w": 1200,
+      "source": "draft",
+      "use": "Menu tab: bakery",
+      "alt": "Freshly baked croissants",
+      "credit": "unchecked"
+    },
+    {
+      "file": "menu-brunch.jpg",
+      "id": "1547592180-85f173990554",
+      "w": 1200,
+      "source": "draft",
+      "use": "Menu tab: brunch",
+      "alt": "Fresh seasonal brunch bowl",
+      "credit": "unchecked"
+    },
+    {
+      "file": "space-seating.jpg",
+      "id": "1554118811-1e0d58224f24",
+      "w": 1400,
+      "source": "draft",
+      "use": "Space section (large)",
+      "alt": "Sunlit café seating area",
+      "credit": "unchecked"
+    },
+    {
+      "file": "space-barista.jpg",
+      "id": "1495474472287-4d71bcdd2085",
+      "w": 900,
+      "source": "draft",
+      "use": "Space section (small)",
+      "alt": "Barista preparing coffee",
+      "credit": "unchecked"
+    },
+    {
+      "file": "reserve-table.jpg",
+      "id": "1493857671505-72967e2e2760",
+      "w": 2000,
+      "source": "draft",
+      "use": "Reservation section background",
+      "alt": "Café table with coffee cups",
+      "credit": "unchecked"
+    },
+    {
+      "file": "beans.jpg",
+      "id": "1447933601403-0c6688de566e",
+      "w": 1600,
+      "source": "added",
+      "use": "Beans section",
+      "alt": "Roasted coffee beans",
+      "credit": "unchecked"
+    },
+    {
+      "file": "menu-matcha.jpg",
+      "id": "1515823064-d6e0c04616a7",
+      "w": 1200,
+      "source": "added",
+      "use": "Menu tab: not coffee",
+      "alt": "Matcha latte in a ceramic cup",
+      "credit": "unchecked"
+    },
+    {
+      "file": "workshop-latte-art.jpg",
+      "id": "1534778101976-62847782c213",
+      "w": 1200,
+      "source": "added",
+      "use": "Workshop: latte art",
+      "alt": "Latte art being poured",
+      "credit": "unchecked"
+    },
+    {
+      "file": "workshop-pour-over.jpg",
+      "id": "1511920170033-f8396924c348",
+      "w": 1200,
+      "source": "added",
+      "use": "Workshop: brewing at home",
+      "alt": "Coffee brewing equipment",
+      "credit": "unchecked"
+    },
+    {
+      "file": "workshop-cupping.jpg",
+      "id": "1509042239860-f550ce710b93",
+      "w": 1200,
+      "source": "added",
+      "use": "Workshop: cupping",
+      "alt": "Cup of black coffee on a table",
+      "credit": "unchecked"
+    }
   ]
 }

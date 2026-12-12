@@ -33,10 +33,10 @@ const iconFor = (amenity: string): string => {
   <div class="mt-10 grid items-center gap-12 lg:grid-cols-2">
     <div class="relative">
       <div class="overflow-hidden rounded-panel bg-latte">
-        <Image src={large.src} alt={large.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[4/5] w-full object-cover" />
+        <Image widths={[480, 800, 1200]} src={large.src} alt={large.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[4/5] w-full object-cover" />
       </div>
       <div data-parallax class="absolute -bottom-10 -right-4 w-[46%] overflow-hidden rounded-card border-[6px] border-oat bg-latte md:-right-10">
-        <Image src={small.src} alt={small.alt} loading="lazy" sizes="(min-width: 1024px) 260px, 46vw" data-parallax-img class="aspect-square w-full scale-110 object-cover" />
+        <Image widths={[480, 800, 1200]} src={small.src} alt={small.alt} loading="lazy" sizes="(min-width: 1024px) 260px, 46vw" data-parallax-img class="aspect-square w-full scale-110 object-cover" />
       </div>
     </div>
 
