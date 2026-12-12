@@ -1,0 +1,110 @@
+---
+// 007 • Save a table. WhatsApp is the primary path. A POST happens only when PUBLIC_FORM_ENDPOINT is set.
+// The concept-site notice stays visible: no real booking is made.
+import { Image } from 'astro:assets';
+import { contact, eyebrows, reservation, reserveCopy } from '../data/site';
+import { formatClock } from '../lib/format';
+import { photo } from '../lib/photos';
+import { waLink } from '../lib/whatsapp';
+
+const p = photo('reserve-table.jpg');
+const [titleA, titleB] = reserveCopy.title;
+const hasEndpoint = Boolean(contact.formEndpoint);
+const fallbackLink = waLink('Hi The Velvet Brew, I would like to save a table.');
+const fieldClass = 'mt-2 w-full rounded-input border border-latte bg-oat px-4 py-3 text-espresso aria-invalid:border-caramel-dark';
+const errClass = 'mt-1.5 min-h-5 text-sm text-caramel-dark';
+---
+<section id="reserve" aria-labelledby="reserve-title" class="on-dark scroll-mt-28 relative isolate overflow-hidden bg-espresso text-milk">
+  <Image src={p.src} alt={p.alt} loading="lazy" sizes="100vw" class="absolute inset-0 -z-30 h-full w-full object-cover" />
+  <div aria-hidden="true" class="absolute inset-0 -z-20 bg-espresso/85"></div>
+  <div aria-hidden="true" class="grain absolute inset-0 -z-10"></div>
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-32 md:py-40 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <div>
+      <h2 id="reserve-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel">
+        <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+        007 • {eyebrows.reserve}
+      </h2>
+      <p class="mt-8 font-display text-[44px] leading-[1.04] md:text-[72px]">
+        {titleA}<br /><em class="italic text-caramel">{titleB}</em>
+      </p>
+      <p class="mt-6 max-w-md text-lg text-milk/90">{reserveCopy.body}</p>
+      <p class="mt-6 inline-flex rounded-full border border-caramel/50 px-4 py-2 text-sm text-milk">{reserveCopy.notice}</p>
+      <p class="mt-8"><a href={fallbackLink} target="_blank" rel="noopener" class="font-semibold text-caramel underline decoration-caramel/50 underline-offset-4 hover:decoration-caramel">{reserveCopy.whatsappLabel}</a></p>
+    </div>
+
+    <form data-reserve-form data-endpoint={contact.formEndpoint} novalidate aria-label="Table request" class="rounded-panel bg-milk p-6 text-espresso md:p-10">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="res-date" class="text-sm font-semibold">Date</label>
+          <input id="res-date" name="date" type="date" required aria-describedby="err-date" class={fieldClass} />
+          <p id="err-date" data-err="date" class={errClass}></p>
+        </div>
+        <div>
+          <label for="res-guests" class="text-sm font-semibold">Guests</label>
+          <select id="res-guests" name="guests" aria-describedby="err-guests" class={fieldClass}>
+            {Array.from({ length: reservation.maxGuests }, (_, i) => i + 1).map((n) => (
+              <option value={n} selected={n === 2}>{n}</option>
+            ))}
+          </select>
+          <p id="err-guests" data-err="guests" class={errClass}></p>
+        </div>
+      </div>
+
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold">Time</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {reservation.times.map((t) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="time" value={t} class="peer sr-only" aria-describedby="err-time" />
+              <span class="inline-block rounded-full border border-latte bg-oat px-4 py-2 text-sm font-semibold transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-milk peer-disabled:cursor-not-allowed peer-disabled:line-through peer-disabled:opacity-40 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-caramel-dark">{formatClock(t)}</span>
+            </label>
+          ))}
+        </div>
+        <p id="err-time" data-err="time" class={errClass}></p>
+      </fieldset>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="res-seating" class="text-sm font-semibold">Seating</label>
+          <select id="res-seating" name="seating" aria-describedby="err-seating" class={fieldClass}>
+            {reservation.seating.map((s) => <option value={s}>{s}</option>)}
+          </select>
+          <p id="err-seating" data-err="seating" class={errClass}></p>
+        </div>
+        <div>
+          <label for="res-phone" class="text-sm font-semibold">Mobile</label>
+          <input id="res-phone" name="phone" type="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="err-phone" class={fieldClass} />
+          <p id="err-phone" data-err="phone" class={errClass}></p>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <label for="res-name" class="text-sm font-semibold">Name</label>
+        <input id="res-name" name="name" type="text" autocomplete="name" aria-describedby="err-name" class={fieldClass} />
+        <p id="err-name" data-err="name" class={errClass}></p>
+      </div>
+
+      <div class="mt-5">
+        <label for="res-note" class="text-sm font-semibold">Note <span class="font-normal text-roast">(optional)</span></label>
+        <textarea id="res-note" name="note" rows="3" aria-describedby="err-note" class={fieldClass}></textarea>
+        <p id="err-note" data-err="note" class={errClass}></p>
+      </div>
+
+      <button type="submit" class="mt-6 w-full rounded-full bg-espresso px-6 py-4 font-semibold text-milk transition-transform hover:-translate-y-px">
+        {hasEndpoint ? 'Send request' : 'Send request on WhatsApp'}
+      </button>
+      <p data-form-status role="status" aria-live="polite" class="mt-4 text-sm text-roast"></p>
+
+      <div data-success hidden tabindex="-1" class="mt-6 rounded-card bg-latte p-6">
+        <p class="font-display text-[28px] leading-tight">Thank you. Your request is in.</p>
+        <p class="mt-2 text-roast">Concept site: no real booking was made. Use the link below to see the message that would reach the café.</p>
+        <a data-success-link href={fallbackLink} target="_blank" rel="noopener" class="mt-4 inline-flex rounded-full bg-espresso px-5 py-2.5 text-sm font-semibold text-milk">Open the WhatsApp message</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../scripts/reserve.ts';
+</script>

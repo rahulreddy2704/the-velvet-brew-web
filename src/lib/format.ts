@@ -13,7 +13,7 @@ export const formatRupees = (n: number): string => `₹${n.toLocaleString('en-IN
 
 // '2026-12-12' → 'Sat, 12 Dec 2026'. Dates are calendar dates in India, so noon IST avoids day-shift.
 export function formatDate(ymd: string): string {
-  return new Date(`${ymd}T12:00:00+05:30`).toLocaleDateString('en-IN', {
+  return new Date(`${ymd}T12:00:00+05:30`).toLocaleDateString('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata',
   });
 }

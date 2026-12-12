@@ -67,6 +67,8 @@ html.lenis, html.lenis body { height: auto; }
 /* Without JS: the menu button is hidden and the links row shows inline, scrollable on small screens. */
 .no-js .menu-toggle { display: none; }
 .no-js .nav-links { display: flex; }
+/* Without JS the request form cannot build its WhatsApp message, so the plain WhatsApp link above it is the path. */
+.no-js [data-reserve-form] { display: none; }
 
 .skip-link {
   position: fixed; left: 1rem; top: -4rem; z-index: 60;
