@@ -1,0 +1,92 @@
+---
+// 003 • Our beans. Espresso (dark) section with grain, four region cards, and the brew-ratio calculator.
+// The calculator's default result is rendered here, so it reads correctly before JS runs.
+import { Image } from 'astro:assets';
+import { beans, brewCalc, eyebrows } from '../data/site';
+import { brewTimeFor, waterMl } from '../lib/brew';
+import { photo } from '../lib/photos';
+
+const p = photo(beans.image);
+const ratios = brewCalc.ratios;
+const defaultWater = waterMl(brewCalc.defaultGrams, brewCalc.defaultRatio);
+const defaultTime = brewTimeFor(brewCalc.defaultRatio);
+const [titleA, titleB] = beans.title;
+---
+<section id="beans" aria-labelledby="beans-title" class="on-dark scroll-mt-28 relative isolate overflow-hidden bg-espresso text-milk">
+  <div aria-hidden="true" class="grain absolute inset-0 -z-10"></div>
+  <div class="mx-auto max-w-6xl px-6 py-32 md:py-40">
+    <h2 id="beans-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel">
+      <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+      003 • {eyebrows.beans}
+    </h2>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="font-display text-[44px] leading-[1.04] md:text-[72px]">
+          {titleA}<br /><em class="italic text-caramel">{titleB}</em>
+        </p>
+        <p class="mt-6 max-w-lg text-lg text-milk/90">{beans.body}</p>
+        <div class="mt-8 overflow-hidden rounded-panel">
+          <Image src={p.src} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="h-72 w-full object-cover md:h-96" />
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {beans.regions.map((r) => (
+          <div class="rounded-card bg-espresso-soft p-6">
+            <p class="text-sm text-caramel">{r.state}</p>
+            <h3 class="mt-1 font-display text-[28px] leading-tight text-milk">{r.name}</h3>
+            <p class="mt-3 text-base text-milk/85">{r.notes}</p>
+          </div>
+        ))}
+        <p class="text-sm text-milk/75 sm:col-span-2">{beans.note}</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="calc-title" data-brew class="mt-20 rounded-panel bg-espresso-soft p-6 md:p-10">
+      <h3 id="calc-title" class="font-display text-[28px] leading-tight md:text-[44px]">Brew ratio calculator</h3>
+      <p class="mt-2 max-w-xl text-milk/85">Water = coffee × ratio. Change the dose or ratio and the water follows.</p>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div>
+          <label for="brew-grams" class="flex items-baseline justify-between text-sm font-semibold">
+            Coffee dose
+            <output for="brew-grams" data-grams-out class="font-display text-[28px] text-caramel">{brewCalc.defaultGrams} g</output>
+          </label>
+          <input
+            id="brew-grams"
+            type="range"
+            min={brewCalc.minGrams}
+            max={brewCalc.maxGrams}
+            step="1"
+            value={brewCalc.defaultGrams}
+            class="mt-4 w-full accent-caramel"
+          />
+          <div class="mt-1 flex justify-between text-sm text-milk/70"><span>{brewCalc.minGrams} g</span><span>{brewCalc.maxGrams} g</span></div>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-semibold">Ratio, coffee to water</legend>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {ratios.map((r) => (
+              <label class="cursor-pointer">
+                <input type="radio" name="brew-ratio" value={r} checked={r === brewCalc.defaultRatio} class="peer sr-only" />
+                <span class="inline-block rounded-full border border-milk/40 px-5 py-2.5 text-sm font-semibold text-milk transition-colors peer-checked:border-caramel peer-checked:bg-caramel peer-checked:text-espresso peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-caramel">1:{r}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div aria-live="polite" class="mt-10 grid gap-4 rounded-card bg-espresso p-6 sm:grid-cols-2">
+        <p><span class="block text-sm text-milk/75">Water</span><span data-water class="font-display text-[44px] leading-none">{defaultWater} ml</span></p>
+        <p><span class="block text-sm text-milk/75">Suggested brew time (illustrative)</span><span data-time class="font-display text-[44px] leading-none">{defaultTime}</span></p>
+      </div>
+      <p class="mt-4 text-sm text-milk/75">Brew times are illustrative. Adjust to taste.</p>
+    </section>
+  </div>
+</section>
+
+<script>
+  import '../scripts/beans.ts';
+</script>
