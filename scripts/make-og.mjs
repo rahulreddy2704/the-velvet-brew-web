@@ -18,7 +18,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="1005" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="130" fill="${milk}">VB</text>
   <text x="80" y="170" font-family="Arial, sans-serif" font-size="30" fill="${caramelDark}" letter-spacing="4">SPECIALTY COFFEE · JUBILEE HILLS</text>
   <text x="80" y="300" font-family="Georgia, serif" font-size="104" fill="${espresso}">The Velvet Brew</text>
-  <text x="80" y="390" font-family="Georgia, serif" font-style="italic" font-size="60" fill="${caramelDark}">Make room for slow moments.</text>
+  <text x="80" y="390" font-family="Georgia, serif" font-style="italic" font-size="52" fill="${caramelDark}">Make room for slow moments.</text>
   <text x="80" y="560" font-family="Arial, sans-serif" font-size="26" fill="${roast}">Concept website · illustrative · by Smanv Info Tech</text>
 </svg>`;
 
