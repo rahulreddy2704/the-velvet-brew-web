@@ -1,0 +1,43 @@
+---
+// 001 • A place to pause: word-by-word statement, parallax photo panel, three illustrative counters.
+import { Image } from 'astro:assets';
+import { eyebrows, stats, statement } from '../data/site';
+import { photo } from '../lib/photos';
+
+const p = photo('feature-interior.jpg');
+---
+<section id="story" aria-labelledby="story-title" class="scroll-mt-28 mx-auto max-w-6xl px-6 py-32 md:py-40">
+  <h2 id="story-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel-dark">
+    <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+    001 • {eyebrows.story}
+  </h2>
+
+  <p data-reveal-words class="mt-10 max-w-5xl font-display text-[28px] leading-[1.15] text-espresso sm:text-[44px]">
+    {statement}
+  </p>
+
+  <figure class="mt-16 overflow-hidden rounded-panel bg-latte">
+    <div data-parallax class="relative h-[60vh] min-h-[360px] overflow-hidden md:h-[70vh]">
+      <Image
+        src={p.src}
+        alt={p.alt}
+        loading="lazy"
+        sizes="(min-width: 1152px) 1152px, 100vw"
+        data-parallax-img
+        class="absolute -inset-x-0 -top-[10%] h-[120%] w-full object-cover"
+      />
+    </div>
+  </figure>
+
+  <dl class="mt-12 grid gap-4 md:grid-cols-3">
+    {stats.map((s) => (
+      <div class="rounded-card bg-milk p-8">
+        <dt class="text-base text-roast">{s.label}</dt>
+        <dd class="mt-4 font-display text-[72px] leading-none text-espresso">
+          <span data-count={s.value}>{s.value}</span>{s.suffix}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-6 text-sm text-roast">Figures are illustrative.</p>
+</section>
