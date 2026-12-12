@@ -1,0 +1,40 @@
+---
+// 005 • Workshops. Three cards; "Ask about the next date" opens WhatsApp prefilled with the workshop name.
+import { Image } from 'astro:assets';
+import { eyebrows, workshopCopy, workshops } from '../data/site';
+import { formatRupees } from '../lib/format';
+import { photo } from '../lib/photos';
+import { waLink, workshopMessage } from '../lib/whatsapp';
+---
+<section id="workshops" aria-labelledby="workshops-title" class="scroll-mt-28 mx-auto max-w-6xl px-6 py-32 md:py-40">
+  <h2 id="workshops-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel-dark">
+    <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+    005 • {eyebrows.workshops}
+  </h2>
+  <p class="mt-8 max-w-2xl font-display text-[28px] leading-tight md:text-[44px]">Learn the craft with us, one cup at a time.</p>
+
+  <ul role="list" class="mt-12 grid gap-6 md:grid-cols-3">
+    {workshops.map((w) => {
+      const p = photo(w.image);
+      return (
+        <li class="flex flex-col overflow-hidden rounded-card bg-milk">
+          <Image src={p.src} alt={p.alt} loading="lazy" sizes="(min-width: 768px) 380px, 100vw" class="aspect-[4/3] w-full object-cover" />
+          <div class="flex flex-1 flex-col p-7">
+            <h3 class="font-display text-[28px] leading-tight text-espresso">{w.title}</h3>
+            <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+              <div class="col-span-2"><dt class="text-roast">When</dt><dd class="text-espresso">{w.when}</dd></div>
+              <div><dt class="text-roast">Length</dt><dd class="text-espresso">{w.length}</dd></div>
+              <div><dt class="text-roast">Seats</dt><dd class="text-espresso">{w.seats}</dd></div>
+              <div class="col-span-2"><dt class="text-roast">Price</dt><dd class="font-display text-[28px] text-espresso">{formatRupees(w.price)} <span class="font-sans text-sm text-roast">(illustrative)</span></dd></div>
+            </dl>
+            <a href={waLink(workshopMessage(w.title))} target="_blank" rel="noopener" class="mt-auto inline-flex w-fit items-center gap-2 pt-6 font-semibold text-caramel-dark underline decoration-caramel-dark/40 underline-offset-4 hover:decoration-caramel-dark">
+              Ask about the next date <span aria-hidden="true">→</span>
+              <span class="sr-only">for {w.title}, opens WhatsApp</span>
+            </a>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="mt-6 text-sm text-roast">{workshopCopy.note}</p>
+</section>

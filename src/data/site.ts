@@ -152,4 +152,19 @@ export const faqs = [
   { q: 'Can I buy your beans?', a: 'Yes, ask at the counter. We can grind them for your brewer.' },
 ];
 
-export const reservation = { maxGuests: 12, seating: ['Indoors', 'Terrace', 'No preference'], times: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '15:00', '17:00', '19:00', '20:00'] };
+export const reservation = {
+  maxGuests: 12,
+  maxDaysAhead: 60, // decision: bookings open up to 60 days ahead (DECISIONS.md)
+  seating: ['Indoors', 'Terrace', 'No preference'],
+  times: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '15:00', '17:00', '19:00', '20:00'],
+  maxNoteLength: 300,
+};
+
+export const reserveCopy = {
+  title: ['Save a table', 'for slow hours.'],
+  body: 'Pick a date, a time and a seat. Your request goes to the café on WhatsApp, and we confirm there.',
+  notice: 'Concept site: this form does not make a real booking. Nothing is sent to a café.',
+  whatsappLabel: 'Prefer WhatsApp? Message us directly',
+};
+
+export const workshopCopy = { note: 'Workshop dates, prices and seats are illustrative.' };
