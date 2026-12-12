@@ -1,0 +1,37 @@
+---
+// 006 • Kind words. A horizontal region: keyboard-scrollable (focusable, arrow keys), drag-to-scroll with a mouse.
+// Every review is illustrative; the label is visible.
+import { eyebrows, reviews } from '../data/site';
+---
+<section id="reviews" aria-labelledby="reviews-title" class="scroll-mt-28 mx-auto max-w-6xl px-6 py-32 md:py-40">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="reviews-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel-dark">
+      <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+      006 • {eyebrows.reviews}
+    </h2>
+    <p class="text-sm text-roast">Illustrative guest reviews</p>
+  </div>
+
+  <div
+    role="region"
+    aria-label="Guest reviews, scroll sideways with the arrow keys"
+    tabindex="0"
+    data-scroller
+    class="relative mt-10 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto rounded-panel pb-4 focus-visible:outline-offset-8 select-none [scrollbar-width:thin]"
+  >
+    {reviews.map((r) => (
+      <figure class="shrink-0 snap-start flex w-[82vw] max-w-[420px] flex-col justify-between rounded-card bg-milk p-8 md:w-[420px]">
+        <blockquote class="font-display text-[28px] leading-snug text-espresso">
+          <p>“{r.quote}”</p>
+        </blockquote>
+        <figcaption class="mt-8 text-sm text-roast">
+          <span class="font-semibold text-espresso">{r.name}</span> · {r.role}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  import '../scripts/reviews.ts';
+</script>
