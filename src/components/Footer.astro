@@ -1,0 +1,36 @@
+---
+// Footer: wordmark, links, concept note, agency credit (placeholder until confirmed), photo credit, copyright.
+import { brand, contact, footerCopy, nav } from '../data/site';
+const year = new Date().getFullYear(); // build year
+---
+<footer class="on-dark relative isolate overflow-hidden bg-espresso text-milk">
+  <div class="mx-auto max-w-6xl px-6 pb-10 pt-24">
+    <div class="flex flex-wrap items-end justify-between gap-8">
+      <p class="font-display text-[44px] leading-none md:text-[112px]">
+        {footerCopy.wordmark.split(' ').slice(0, 2).join(' ')}<br /><em class="italic text-caramel">{footerCopy.wordmark.split(' ').slice(2).join(' ')}</em>
+      </p>
+      <a href="#" class="rounded-full border border-milk/40 px-5 py-2.5 text-sm font-semibold text-milk hover:bg-milk/10">{footerCopy.backToTop} ↑</a>
+    </div>
+
+    <div class="mt-16 grid gap-10 border-t border-milk/15 pt-10 md:grid-cols-3">
+      <nav aria-label="Footer" class="flex flex-col gap-2">
+        {nav.map((item) => (
+          <a href={item.href} class="w-fit text-milk/90 underline decoration-milk/30 underline-offset-4 hover:decoration-milk">{item.label}</a>
+        ))}
+      </nav>
+      <div class="text-sm text-milk/85">
+        <p>{brand.conceptNote}</p>
+        <p class="mt-3">{footerCopy.photos}</p>
+      </div>
+      <div class="text-sm text-milk/85">
+        <p>{contact.address.join(', ')}</p>
+        <p class="mt-3">
+          {/* PLACEHOLDER: agency URL, confirm before client demos (PLACEHOLDERS.md) */}
+          <a href={brand.agency.url} target="_blank" rel="noopener" class="text-milk underline decoration-milk/30 underline-offset-4 hover:decoration-milk">{footerCopy.credit}</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-12 text-sm text-milk/70">© {year} {brand.name}. A fictional concept café.</p>
+  </div>
+</footer>
