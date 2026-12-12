@@ -1,0 +1,58 @@
+---
+// 004 • The space. Overlapping photos (the small one parallaxes), headline, body, amenity chips with icons.
+import { Image } from 'astro:assets';
+import { eyebrows, space } from '../data/site';
+import { photo } from '../lib/photos';
+
+const [large, small] = space.images.map((f) => photo(f));
+const [titleA, titleB] = space.title;
+
+// Small inline icons, chosen by amenity keyword. Decorative: the text carries the meaning.
+const iconPaths: Record<string, string> = {
+  wifi: '<path d="M2 9a14 14 0 0 1 20 0M5 12.5a9 9 0 0 1 14 0M8.5 16a4 4 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+  plug: '<path d="M9 2v5M15 2v5M6 7h12v3a6 6 0 0 1-12 0zM12 16v6"/>',
+  quiet: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  pet: '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-5 3-5 5s2 2 5 2 5-1 5-2-2-5-5-5z"/>',
+  step: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const iconFor = (amenity: string): string => {
+  const a = amenity.toLowerCase();
+  if (a.includes('wi-fi')) return iconPaths.wifi;
+  if (a.includes('plug')) return iconPaths.plug;
+  if (a.includes('quiet')) return iconPaths.quiet;
+  if (a.includes('pet')) return iconPaths.pet;
+  return iconPaths.step;
+};
+---
+<section id="space" aria-labelledby="space-title" class="scroll-mt-28 mx-auto max-w-6xl px-6 py-32 md:py-40">
+  <h2 id="space-title" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-caramel-dark">
+    <span aria-hidden="true" class="inline-block size-2 rounded-full bg-caramel"></span>
+    004 • {eyebrows.space}
+  </h2>
+
+  <div class="mt-10 grid items-center gap-12 lg:grid-cols-2">
+    <div class="relative">
+      <div class="overflow-hidden rounded-panel bg-latte">
+        <Image src={large.src} alt={large.alt} loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[4/5] w-full object-cover" />
+      </div>
+      <div data-parallax class="absolute -bottom-10 -right-4 w-[46%] overflow-hidden rounded-card border-[6px] border-oat bg-latte md:-right-10">
+        <Image src={small.src} alt={small.alt} loading="lazy" sizes="(min-width: 1024px) 260px, 46vw" data-parallax-img class="aspect-square w-full scale-110 object-cover" />
+      </div>
+    </div>
+
+    <div class="pb-10 lg:pb-0">
+      <p class="font-display text-[44px] leading-[1.04] text-espresso md:text-[72px]">
+        {titleA}<br /><em class="italic text-caramel-dark">{titleB}</em>
+      </p>
+      <p class="mt-6 max-w-lg text-lg text-roast">{space.body}</p>
+      <ul role="list" class="mt-8 flex flex-wrap gap-2">
+        {space.amenities.map((a) => (
+          <li class="flex items-center gap-2 rounded-full bg-sage/20 px-4 py-2 text-sm text-espresso">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-espresso" set:html={iconFor(a)} />
+            {a}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
