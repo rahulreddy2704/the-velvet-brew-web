@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/figtree";
+
+/* Design tokens. Use via Tailwind classes (bg-oat, text-espresso, text-caramel-dark, font-display, rounded-card …). */
+@theme {
+  --color-milk: #faf7f2;
+  --color-oat: #f4eee5;
+  --color-latte: #e6d9c9;
+  --color-espresso: #29251f;
+  --color-espresso-soft: #3a342c;
+  --color-roast: #6b5d4f;        /* secondary text */
+  --color-caramel: #d9b08c;      /* decorative / on dark */
+  --color-caramel-dark: #8a5a33; /* caramel text on oat (AA) */
+  --color-sage: #8a9a7b;
+
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --radius-input: 14px;
+  --radius-card: 28px;
+  --radius-panel: 40px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { background: var(--color-oat); color: var(--color-espresso); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { font-size: 1rem; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
+  ::selection { background: var(--color-caramel); color: var(--color-espresso); }
+  :focus-visible { outline: 2px solid var(--color-caramel-dark); outline-offset: 3px; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
