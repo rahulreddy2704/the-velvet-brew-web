@@ -76,3 +76,7 @@ html.lenis, html.lenis body { height: auto; }
 .skip-link:focus { top: 1rem; }
 
 section[id] { scroll-margin-top: 6rem; }
+
+/* Menu tabs: without JS the selected tab is filled itself; with JS a sliding indicator sits behind it. */
+[data-tablist]:not(.has-indicator) [role="tab"][aria-selected="true"] { background: var(--color-espresso); color: var(--color-milk); }
+[data-tablist].has-indicator [role="tab"] { background: transparent; }

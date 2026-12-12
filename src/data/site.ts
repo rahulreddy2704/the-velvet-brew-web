@@ -72,6 +72,7 @@ export const stats = [
 ]; // illustrative
 
 export type Tag = 'V' | 'VG' | 'GF';
+export const dietary: Record<Tag, string> = { V: 'Vegetarian', VG: 'Vegan', GF: 'Gluten-free' };
 export interface Item { name: string; description: string; price: number; tags?: Tag[]; signature?: boolean; }
 export interface MenuSection { key: string; title: string; image: string; items: Item[]; }
 
